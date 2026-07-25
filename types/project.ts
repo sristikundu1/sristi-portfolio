@@ -1,23 +1,26 @@
-export type ProjectSection = {
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
+export type ProjectDecision = {
   title: string;
   body: string;
-  bullets?: readonly string[];
 };
 
 export type Project = {
   slug: string;
   title: string;
-  eyebrow: string;
-  summary: string;
+  label: string;
+  description: string;
   problem: string;
   solution: string;
   role: string;
-  image: string;
-  imageAlt: string;
-  liveUrl?: string;
-  githubUrls: readonly { label: string; href: string }[];
+  liveUrl: string;
+  githubUrl: string;
   technologies: readonly string[];
-  capabilities: readonly string[];
-  sections: readonly ProjectSection[];
-  accent: "indigo" | "coral" | "teal";
+  highlights: readonly string[];
+  architecture: readonly string[];
+  decisions: readonly ProjectDecision[];
+  accent: "amber" | "green" | "violet";
 };

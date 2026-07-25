@@ -2,166 +2,100 @@ import type { Project } from "@/types/project";
 
 export const projects: readonly Project[] = [
   {
-    slug: "elysian-wardrobe",
-    title: "ElysianWardrobe",
-    eyebrow: "Commerce experience",
-    summary:
-      "A fashion-commerce platform for discovering products, understanding details, saving favourites, and managing a cart.",
+    slug: "homebite",
+    title: "HomeBite",
+    label: "Local food marketplace",
+    description:
+      "A multi-role marketplace connecting home chefs with customers through ordering, payments, live tracking, and AI-assisted discovery.",
     problem:
-      "Fashion browsing becomes frustrating when discovery, product detail, and purchase intent are split across inconsistent flows.",
+      "Home chefs need a practical way to reach nearby customers, while customers need a trusted flow for discovering and ordering home-cooked meals.",
     solution:
-      "A responsive experience that organizes discovery, detail, favourites, cart behavior, and inventory administration into clear journeys.",
-    role: "Frontend and full-stack implementation",
-    image: "/images/projects/elysian-wardrobe.png",
-    imageAlt: "ElysianWardrobe fashion commerce interface",
-    liveUrl: "https://elysian-wardrobe.web.app/",
-    githubUrls: [
+      "A role-based marketplace unifying meal discovery, chef operations, checkout, order tracking, communication, and administration.",
+    role: "Full-stack developer",
+    liveUrl: "https://homebite-15925.web.app/",
+    githubUrl: "https://github.com/sristikundu1/HomeBite",
+    technologies: ["React", "Express", "MongoDB", "Firebase", "Stripe", "Socket.IO", "Gemini"],
+    highlights: ["Three role-specific workspaces", "Real-time chat and order tracking", "Stripe checkout and AI food assistant"],
+    architecture: ["React interface", "Express API", "MongoDB", "Firebase · Stripe · Socket.IO · Gemini"],
+    decisions: [
       {
-        label: "Client repository",
-        href: "https://github.com/sristikundu1/Fashion-Brand-Website",
+        title: "Role-aware product flows",
+        body: "Customer, chef, and administrator capabilities are separated into focused workspaces backed by protected routes and API authorization.",
       },
       {
-        label: "Server repository",
-        href: "https://github.com/sristikundu1/Fashion-Brand-Website-Server-Site",
-      },
-    ],
-    technologies: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Firebase"],
-    capabilities: ["Product discovery", "Authentication", "Cart state", "Admin workflows"],
-    accent: "indigo",
-    sections: [
-      {
-        title: "Research",
-        body: "The product model prioritizes the decisions customers make most often: finding an item, checking its details, preserving intent, and moving confidently toward a cart.",
-        bullets: [
-          "Keep product information scannable",
-          "Separate customer and administrative actions",
-          "Treat favourites and cart state as distinct intentions",
-        ],
+        title: "Live operational feedback",
+        body: "Socket.IO supports chat, notifications, and order-status updates without requiring customers or chefs to refresh the interface.",
       },
       {
-        title: "Architecture",
-        body: "The client separates product discovery, detail, account, and administration concerns while the server owns persistence and protected operations.",
-        bullets: ["React interface", "API service boundary", "MongoDB persistence", "Firebase identity"],
-      },
-      {
-        title: "Challenges & tradeoffs",
-        body: "The central challenge is keeping shared product state understandable across browsing, favourites, cart updates, and administrative changes. The implementation favours explicit flows over dense controls.",
-      },
-      {
-        title: "Accessibility",
-        body: "The product requires semantic controls, visible focus, descriptive imagery, non-colour state indicators, and touch-friendly actions.",
-      },
-      {
-        title: "Performance",
-        body: "Product imagery is the dominant media cost. Responsive images, stable aspect ratios, and below-the-fold loading provide the strongest optimisation opportunities.",
-      },
-      {
-        title: "Security",
-        body: "Identity and permission checks belong in the service layer; hiding an administrative control in the interface is not authorization.",
-      },
-      {
-        title: "Future improvements",
-        body: "Add stronger search, explicit inventory states, structured checkout validation, and measured task-completion testing.",
+        title: "External services at clear boundaries",
+        body: "Firebase owns identity, Stripe owns payment processing, and Gemini powers food assistance while the application API coordinates product state.",
       },
     ],
+    accent: "amber",
   },
   {
-    slug: "dream-catalyst",
-    title: "DreamCatalyst",
-    eyebrow: "Recruitment platform",
-    summary:
-      "A job marketplace where employers publish opportunities and candidates apply through deadline-aware, role-aware workflows.",
+    slug: "leaforia",
+    title: "Leaforia",
+    label: "Plant commerce and care",
+    description:
+      "A plant store combining product discovery and purchasing with care articles, customer accounts, inventory workflows, and analytics.",
     problem:
-      "Job portals must prevent invalid applications while keeping opportunity discovery and application status understandable.",
+      "Plant buyers need more than a catalogue: they need reliable care information and a clear way to manage purchases after checkout.",
     solution:
-      "A role-aware experience with publishing, browsing, application, and deadline rules surfaced at the point of action.",
-    role: "Frontend and application-flow implementation",
-    image: "/images/projects/dream-catalyst.png",
-    imageAlt: "DreamCatalyst job portal interface",
-    githubUrls: [],
-    technologies: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    capabilities: ["Role-aware UI", "Deadline validation", "Job publishing", "Application flow"],
-    accent: "coral",
-    sections: [
+      "A combined commerce and content experience with customer tools, publishing workflows, inventory control, and order administration.",
+    role: "Full-stack developer",
+    liveUrl: "https://leaforia-2c27a.web.app/",
+    githubUrl: "https://github.com/sristikundu1/Leaforia",
+    technologies: ["React", "Express", "MongoDB", "Firebase", "Stripe", "Recharts"],
+    highlights: ["Commerce and care-content workflows", "Customer and administrator experiences", "Inventory, orders, and analytics"],
+    architecture: ["React interface", "Express API", "MongoDB", "Firebase · Stripe"],
+    decisions: [
       {
-        title: "Research",
-        body: "The core journey was mapped around two distinct actors—publishers and applicants—and the points where their permissions and goals differ.",
+        title: "Commerce meets useful content",
+        body: "Plant care articles and discussions sit alongside product discovery so customers can make informed purchase and ownership decisions.",
       },
       {
-        title: "Architecture",
-        body: "Job records, application records, ownership, and deadlines form separate domain concerns. The interface reflects those boundaries rather than presenting every action to every user.",
-        bullets: ["Job catalogue", "Ownership rules", "Deadline validation", "Application records"],
+        title: "Consistent saved state",
+        body: "Wishlist changes are synchronized across the interface while account and purchase history remain tied to authenticated users.",
       },
       {
-        title: "Challenges & tradeoffs",
-        body: "A user must not apply to their own listing or after its deadline. The interface explains these rules early, while the server remains responsible for enforcing them.",
-      },
-      {
-        title: "Accessibility",
-        body: "Eligibility and deadline states require text explanations, not colour alone. Forms need persistent labels, associated errors, and predictable focus after submission.",
-      },
-      {
-        title: "Performance",
-        body: "The listing experience benefits from server-side filtering, bounded result sets, lightweight cards, and avoiding full-page client hydration for static information.",
-      },
-      {
-        title: "Security",
-        body: "Ownership checks, authenticated mutations, validated inputs, and server-derived deadlines prevent client-side rule bypass.",
-      },
-      {
-        title: "Future improvements",
-        body: "Add saved searches, application status history, employer moderation, and outcome analytics before expanding visual complexity.",
+        title: "Protected administration",
+        body: "Inventory, order, article, user, and analytics tools are separated from customer flows with client and server role checks.",
       },
     ],
+    accent: "green",
   },
   {
-    slug: "aura-feast-forge",
-    title: "AuraFeastForge",
-    eyebrow: "Service management",
-    summary:
-      "A hostel meal-management product connecting meal discovery, member requests, administrative publishing, and membership payments.",
+    slug: "knoa",
+    title: "Knoa",
+    label: "AI learning platform",
+    description:
+      "A role-based education platform for discovering courses, managing instruction, approving enrollments, and receiving AI learning support.",
     problem:
-      "Residents and administrators need a shared, reliable view of meals, requests, membership access, and payment-dependent actions.",
+      "Students, mentors, and administrators require different tools, but their course, enrollment, payment, and support workflows must stay connected.",
     solution:
-      "A focused service workflow that separates member actions from administrative operations and makes access state visible.",
-    role: "Frontend and full-stack implementation",
-    image: "/images/projects/aura-feast-forge.png",
-    imageAlt: "AuraFeastForge hostel meal management interface",
-    githubUrls: [],
-    technologies: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Payments"],
-    capabilities: ["Membership state", "Meal requests", "Admin tools", "Payment workflow"],
-    accent: "teal",
-    sections: [
+      "A unified platform with dedicated role experiences, verified access, enrollment workflows, payments, and a context-aware learning assistant.",
+    role: "Full-stack developer",
+    liveUrl: "https://knoa-d9d9c.web.app/",
+    githubUrl: "https://github.com/sristikundu1/knoa",
+    technologies: ["React", "TanStack Query", "Express", "MongoDB", "Firebase", "Stripe", "Gemini"],
+    highlights: ["Student, mentor, and administrator roles", "Course and enrollment lifecycle", "Gemini-powered learning assistant"],
+    architecture: ["React interface", "Express API", "MongoDB", "Firebase · Stripe · Gemini"],
+    decisions: [
       {
-        title: "Research",
-        body: "The system is organized around recurring resident tasks and higher-risk administrative actions, with membership state determining access to selected flows.",
+        title: "Permissions at both boundaries",
+        body: "The interface adapts by role, while Firebase token verification and backend authorization protect restricted operations.",
       },
       {
-        title: "Architecture",
-        body: "Meal inventory, requests, membership, payment state, and permissions are modeled as distinct responsibilities connected through authenticated workflows.",
-        bullets: ["Meal catalogue", "Request lifecycle", "Membership access", "Payment state"],
+        title: "Explicit enrollment states",
+        body: "Payment and enrollment move through visible pending and approved states so students and administrators share the same operational picture.",
       },
       {
-        title: "Challenges & tradeoffs",
-        body: "Payment and membership introduce state transitions that must remain consistent. Clear pending, successful, and failed states are more valuable than decorative dashboard density.",
-      },
-      {
-        title: "Accessibility",
-        body: "Meal cards, availability, membership status, and payment feedback must remain understandable with keyboard navigation, zoom, and assistive technology.",
-      },
-      {
-        title: "Performance",
-        body: "The main opportunities are cached catalogue reads, progressive image loading, scoped client state, and avoiding repeated membership requests.",
-      },
-      {
-        title: "Security",
-        body: "Payment results require server-side verification. Administrative mutations require authenticated authorization and validated request bodies.",
-      },
-      {
-        title: "Future improvements",
-        body: "Add request history, dietary metadata, operational reporting, and reconciliation tooling with validated real-world requirements.",
+        title: "Platform-aware AI support",
+        body: "The Gemini assistant uses a defined system prompt, platform knowledge, conversation history, and retry behavior rather than acting as a generic chatbot.",
       },
     ],
+    accent: "violet",
   },
 ] as const;
 
