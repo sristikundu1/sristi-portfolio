@@ -5,15 +5,11 @@ import { ProjectCard } from "./project-card";
 
 export function SelectedWork() {
   return (
-    <Section
-      eyebrow="Selected work"
-      title="Products built around real user decisions."
-      intro="Three projects that show how I approach product flows, technical boundaries, and dependable interface behavior."
-    >
+    <Section id="work" eyebrow="Selected work" title="Projects with real product depth.">
       <div className="project-list">
         {projects.map((project, index) => (
           <Reveal key={project.slug}>
-            <ProjectCard project={project} priority={index === 0} />
+            <ProjectCard project={project} index={index} />
           </Reveal>
         ))}
       </div>

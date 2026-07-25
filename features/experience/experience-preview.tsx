@@ -1,32 +1,19 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { Section } from "@/components/layout/section";
 import { experiences } from "@/content/experience";
 
 export function ExperiencePreview() {
   return (
-    <Section
-      eyebrow="Experience"
-      title="Learning by building complete product journeys."
-      intro="A foundation in computer science, developed through hands-on work across frontend and full-stack projects."
-    >
-      <div className="timeline">
-        {experiences.map((item) => (
-          <article className="timeline-item" key={`${item.role}-${item.period}`}>
-            <p className="period">{item.period}</p>
-            <div>
-              <h3>{item.role}</h3>
-              <p className="organization">
-                {item.organization} · {item.location}
-              </p>
-            </div>
-            <p className="summary">{item.summary}</p>
+    <Section id="experience" eyebrow="Experience" title="Shipping interfaces in real teams.">
+      <div className="career-timeline">
+        {experiences.map((item, index) => (
+          <article key={`${item.organization}-${item.period}`}>
+            <div className="timeline-marker"><span>0{index + 1}</span></div>
+            <div className="timeline-date"><strong>{item.period}</strong><span>{item.location}</span></div>
+            <div className="timeline-role"><p>{item.organization}</p><h3>{item.role}</h3></div>
+            {item.points.length > 0 && <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
           </article>
         ))}
       </div>
-      <Link className="button button-quiet" href="/experience">
-        View complete experience <ArrowRight aria-hidden="true" size={18} />
-      </Link>
     </Section>
   );
 }

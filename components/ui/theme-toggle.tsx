@@ -18,7 +18,7 @@ export function ThemeToggle() {
       className="icon-button"
       type="button"
       onClick={toggleTheme}
-      aria-label={dark ? "Use light theme" : "Use dark theme"}
+      aria-label="Toggle color theme"
     >
       {dark ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />}
     </button>
