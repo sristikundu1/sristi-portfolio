@@ -9,6 +9,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#F7F7F4",
     theme_color: "#F7F7F4",
-    icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
+    icons: [{ src: "https://i.ibb.co/ChPFmzx/sleter.png", sizes: "any", type: "image/png" }],
   };
 }

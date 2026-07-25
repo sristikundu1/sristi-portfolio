@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { siteConfig } from "@/content/site";
 import "./globals.css";
 
@@ -58,7 +59,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.ico" },
+  icons: {
+    icon: "https://i.ibb.co/ChPFmzx/sleter.png",
+    shortcut: "https://i.ibb.co/ChPFmzx/sleter.png",
+  },
 };
 
 const themeScript = `
@@ -103,6 +107,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
+        <SmoothScroll />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
