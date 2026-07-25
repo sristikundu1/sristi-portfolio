@@ -1,4 +1,4 @@
-import type { NavigationItem } from "@/types/site";
+﻿import type { NavigationItem } from "@/types/site";
 
 export const siteConfig = {
   name: "Sristi Kundu",
@@ -11,7 +11,7 @@ export const siteConfig = {
   github: "https://github.com/sristikundu1",
   linkedin: "https://www.linkedin.com/in/sristi-kundu-914995262/",
   resume:
-    "https://sristi-portfolio.surge.sh/assets/Sristi_Kundu_Resume_Frontend_Developer-46zXCYnX.pdf",
+    "/resume/sristi-kundu-resume.pdf",
 } as const;
 
 export const navigation: readonly NavigationItem[] = [
@@ -21,3 +21,4 @@ export const navigation: readonly NavigationItem[] = [
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/#contact" },
 ];
+
