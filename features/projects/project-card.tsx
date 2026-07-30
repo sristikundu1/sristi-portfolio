@@ -35,7 +35,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       <div className="project-card-content">
         <div className="project-meta-row">
           <span className="project-featured-badge"><i aria-hidden="true" />{index === 0 ? "Featured project" : "Selected project"}</span>
-          <span>{project.role}</span>
         </div>
         <p className="project-card-label">{project.label}</p>
         <h3>{project.title}</h3>

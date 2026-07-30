@@ -1944,12 +1944,13 @@ main::before {
 /* Global atmosphere and tighter page rhythm */
 .site-particles {
   position: fixed;
-  z-index: 0;
+  z-index: 20;
   inset: 0;
-  opacity: .34;
+  opacity: .22;
   pointer-events: none;
+  mix-blend-mode: multiply;
 }
-[data-theme="dark"] .site-particles { opacity: .25; }
+[data-theme="dark"] .site-particles { opacity: .28; mix-blend-mode: screen; }
 .site-header, main, .footer { position: relative; z-index: 1; }
 
 .hero-content h1 {
@@ -1966,11 +1967,11 @@ main::before {
 .skills-section,
 .experience-section,
 .about-section-premium {
-  padding-block: clamp(5rem, 8vw, 7.5rem);
+  padding-block: clamp(4rem, 6.5vw, 6rem);
 }
 .education-section,
 .contact-section {
-  padding-block: clamp(5rem, 8vw, 7rem);
+  padding-block: clamp(4rem, 6.5vw, 5.75rem);
 }
 .projects-editorial-header,
 .skills-editorial-header,
@@ -2048,6 +2049,13 @@ main::before {
   transform: translate(-50%, -50%);
 }
 .resume-document-frame > p a { color: var(--violet); text-decoration: underline; }
+.contact-email-brand svg { width: 1.15rem; color: #ea4335; }
+.contact-actions .contact-github svg { color: var(--text); }
+.contact-actions .contact-linkedin svg { color: #0a66c2; }
+.contact-actions .contact-discord svg { color: #5865f2; }
+.contact-actions .contact-github:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 35%, var(--border)); }
+.contact-actions .contact-linkedin:hover { color: #0a66c2; border-color: color-mix(in srgb, #0a66c2 45%, var(--border)); }
+.contact-actions .contact-discord:hover { color: #5865f2; border-color: color-mix(in srgb, #5865f2 45%, var(--border)); }
 
 @media (max-width: 48rem) {
   .hero-content h1 { justify-content: center; column-gap: .14em; }
@@ -2056,7 +2064,7 @@ main::before {
   .experience-section,
   .about-section-premium,
   .education-section,
-  .contact-section { padding-block: 4.5rem; }
+  .contact-section { padding-block: 3.75rem; }
   .resume-preview-header { align-items: flex-start; flex-direction: column; }
   .resume-document-frame iframe { height: 72svh; }
 }
