@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer">
       <Container className="footer-meta">
         <p>© {new Date().getFullYear()} Sristi Kundu</p>
-        <p>Designed with color. Built with Next.js.</p>
+        <p>Thoughtfully designed. Carefully engineered.</p>
         <nav aria-label="Footer links">
           <Link href="/#work">Work</Link>
           <Link href="/resume">Résumé</Link>
