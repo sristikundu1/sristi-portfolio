@@ -1946,11 +1946,19 @@ main::before {
   position: fixed;
   z-index: 20;
   inset: 0;
-  opacity: .22;
+  width: 100vw;
+  height: 100vh;
+  opacity: .62;
   pointer-events: none;
-  mix-blend-mode: multiply;
 }
-[data-theme="dark"] .site-particles { opacity: .28; mix-blend-mode: screen; }
+[data-theme="dark"] .site-particles { opacity: .5; }
+.site-particles canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+}
 .site-header, main, .footer { position: relative; z-index: 1; }
 
 .hero-content h1 {

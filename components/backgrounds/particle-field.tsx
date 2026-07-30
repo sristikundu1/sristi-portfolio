@@ -24,12 +24,12 @@ export function ParticleField({ className = "nova-particles" }: { className?: st
           background: { color: { value: "transparent" } },
           particles: {
             color: { value: ["#7c3aed", "#2563eb", "#db2777", "#0891b2"] },
-            links: { enable: true, color: "#7c3aed", distance: 145, opacity: 0.1, width: 0.7 },
-            move: { enable: true, speed: 0.28, direction: "none", outModes: { default: "bounce" } },
-            number: { value: 38, density: { enable: true, width: 1200, height: 800 } },
-            opacity: { value: { min: 0.18, max: 0.52 } },
+            links: { enable: true, color: "#7c3aed", distance: 150, opacity: 0.16, width: 0.8 },
+            move: { enable: true, speed: 0.32, direction: "none", outModes: { default: "bounce" } },
+            number: { value: 64, density: { enable: true, width: 1200, height: 800 } },
+            opacity: { value: { min: 0.3, max: 0.68 } },
             shape: { type: "circle" },
-            size: { value: { min: 1, max: 2.8 } },
+            size: { value: { min: 1.2, max: 3.2 } },
           },
           interactivity: {
             events: { onHover: { enable: true, mode: "grab" }, resize: { enable: true } },
