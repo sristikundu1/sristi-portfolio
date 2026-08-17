@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Code2, Menu, Network, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { navigation, siteConfig } from "@/content/site";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -10,6 +11,7 @@ import { Container } from "./container";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("work");
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
@@ -32,6 +34,19 @@ export function Header() {
       observer.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktopQuery = window.matchMedia("(min-width: 68.001rem)");
+    const closeAtDesktop = (event: MediaQueryListEvent) => event.matches && setOpen(false);
+    desktopQuery.addEventListener("change", closeAtDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktopQuery.removeEventListener("change", closeAtDesktop);
+    };
+  }, [open]);
 
   return (
     <header className="site-header">
@@ -61,7 +76,50 @@ export function Header() {
           </button>
         </div>
       </Container>
-      {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation"><Container>{navigation.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}</Container></nav>}
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              className="mobile-nav-overlay"
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={() => setOpen(false)}
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.24 }}
+            />
+            <motion.aside
+              id="mobile-navigation"
+              className="mobile-nav"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={reducedMotion ? false : { x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 340, damping: 34 }}
+            >
+              <nav aria-label="Mobile navigation links">
+                {navigation.map((item) => {
+                  const section = item.href.startsWith("/#") ? item.href.slice(2) : "";
+                  return (
+                    <Link
+                      className={section === activeSection ? "is-active" : undefined}
+                      key={item.href}
+                      href={item.href}
+                      aria-current={section === activeSection ? "location" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
